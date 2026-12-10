@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Questions ♡</title>
+<style>
+body {
+  background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  font-family: Arial;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  margin:0;
+}
+.card {
+  background:white;
+  padding:30px 20px;
+  border-radius:25px;
+  text-align:center;
+  width:80%;
+  max-width:350px;
+  box-shadow:0 10px 30px #8885;
+}
+h1 {color:#df78ad;}
+#question {
+  font-size:22px;
+  color:#55405b;
+  min-height:90px;
+}
+button {
+  background:#ec8fbd;
+  color:white;
+  border:0;
+  padding:13px 25px;
+  border-radius:25px;
+  font-size:16px;
+  margin-top:15px;
+}
+button:active {transform:scale(.95);}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>♡ Random Questions ♡</h1>
+  <p id="question">Ready for a question?</p>
+  <button onclick="nextQuestion()">Next Question ♡</button>
+</div>
+
+<script>
+// ADD YOUR OWN QUESTIONS HERE
+const questions = [
+  "What is your biggest dream?",
+  "Who knows you best?",
+  "What makes you happy?",
+  "What is your favourite memory?",
+  "What is one thing you want to change?",
+  "Who is your favourite person?"
+];
+
+let previous = -1;
+
+function nextQuestion() {
+  if (questions.length === 0) return;
+
+  let random;
+
+  if (questions.length === 1) {
+    random = 0;
+  } else {
+    do {
+      random = Math.floor(Math.random() * questions.length);
+    } while (random === previous);
+  }
+
+  previous = random;
+  document.getElementById("question").innerText =
+    questions[random];
+}
+</script>
+</body>
+</html>
